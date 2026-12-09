@@ -9,14 +9,29 @@
     />
     <link rel="icon" href="/sekizdurak-site/favicon.svg" type="image/svg+xml" />
     <title>Kur'an-ı Kerim · 8 Siyer Durağında 114 Sure</title>
+    <script>
+      /* Tasarım ve tema, ilk boyamadan önce (varsayılan: src/lib/design.ts → DEFAULT_DESIGN) */
+      (function () {
+        var d = "sinematik";
+        try {
+          var q = new URLSearchParams(location.search).get("tasarim");
+          var s = localStorage.getItem("kuran8.design");
+          if (q === "sinematik" || q === "klasik") d = q;
+          else if (s === "sinematik" || s === "klasik") d = s;
+          var t = localStorage.getItem(d === "sinematik" ? "kuran8.theme.sinematik" : "kuran8.theme");
+          document.documentElement.dataset.theme = t || (d === "sinematik" ? "gece" : "aydinlik");
+        } catch (e) {}
+        document.documentElement.dataset.design = d;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,300;1,6..72,400;1,6..72,500&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/sekizdurak-site/assets/index-Xxsi2JBZ.js"></script>
-    <link rel="stylesheet" crossorigin href="/sekizdurak-site/assets/index-S6YhlJD9.css">
+    <script type="module" crossorigin src="/sekizdurak-site/assets/index-DGbvsOt1.js"></script>
+    <link rel="stylesheet" crossorigin href="/sekizdurak-site/assets/index-B8QyDaOX.css">
   </head>
   <body>
     <div id="root"></div>
